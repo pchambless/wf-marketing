@@ -3,47 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What's Fresh V2 - Food Traceability Made Simple</title>
+    <title>WhatsFresh | Food Traceability and Batch Management for Small Food Makers</title>
+    <meta name="description" content="Food traceability software for small food makers. Track ingredient lots, production batches, shipments and recalls in one place. 30-day free trial.">
+    <link rel="canonical" href="https://www.whatsfresh.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WhatsFresh">
+    <meta property="og:title" content="WhatsFresh | Food Traceability and Batch Management for Small Food Makers">
+    <meta property="og:description" content="Track ingredients, production batches, shipments and recalls in one place. Built for specialty food producers and small manufacturers.">
+    <meta property="og:url" content="https://www.whatsfresh.app/">
+    <meta property="og:image" content="https://www.whatsfresh.app/features/ingredient-traceability/images/screenshot.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="/css/style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "WhatsFresh",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Food traceability and batch management software for small food makers: ingredient lots, production batches, shipments and recalls.",
+      "url": "https://www.whatsfresh.app/",
+      "offers": {
+        "@type": "Offer",
+        "price": "30.00",
+        "priceCurrency": "USD",
+        "description": "Per month, or $300 per year. 30-day free trial."
+      }
+    }
+    </script>
 </head>
 <body>
     <!-- Countdown banner - hidden until launch.json loads successfully, filled by js/countdown.js -->
     <div id="countdown-banner" class="countdown-banner"></div>
-
     <!-- Header -->
     <header>
         <div class="logo">
-            <div class="logo-icon">W</div>
-            What's Fresh V2
+            <div class="logo-icon" aria-hidden="true">W</div>
+            WhatsFresh
         </div>
         <nav>
-            <a href="#features">Features</a>
-            <a href="#pricing">Pricing</a>
+            <a href="#benefits">Benefits</a>
             <a href="#how-it-works">How It Works</a>
+            <a href="#pricing">Pricing</a>
             <a href="https://v2.whatsfresh.app/login" class="cta-button">Login</a>
         </nav>
     </header>
-
+    <main>
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <h2>Know Your Ingredients. Own Your Batches. Handle Recalls with Confidence.</h2>
+            <h1>Food Traceability and Batch Management for Small Food Makers</h1>
             <p class="hero-subtitle">
-                WhatsFresh gives small food makers the traceability tools retailers expect and regulators require—without the compliance headache.
+                Track ingredients, production batches, shipments and recalls in one place. Built for specialty food producers and small manufacturers.
             </p>
             <div class="hero-buttons">
-                <a href="https://v2.whatsfresh.app/register" class="cta-button">Get Started</a>
+                <!-- TODO(task 613): Start Free Trial target is a placeholder. Currently the existing self-signup link; point at the 30-day trial signup when it exists. -->
+                <a href="https://v2.whatsfresh.app/register" class="button-primary">Start Free Trial</a>
+                <a href="#how-it-works" class="button-secondary">See How It Works</a>
             </div>
+            <p class="hero-makers">Made for sauce makers, bakers and jam makers. 30-day free trial.</p>
+        </div>
+        <!-- VIDEO SLOT 1 (hero): ingredients to batch. Uncomment when site/videos/hero-ingredients-to-batch.mp4 and .webm exist.
+        <video class="hero-video" muted loop playsinline preload="none" poster="/videos/hero-ingredients-to-batch.jpg" aria-label="Mapping ingredient lots into a production batch">
+            <source src="/videos/hero-ingredients-to-batch.webm" type="video/webm">
+            <source src="/videos/hero-ingredients-to-batch.mp4" type="video/mp4">
+        </video>
+        -->
+        <ol class="trace-flow" aria-label="How WhatsFresh follows your food">
+            <li><strong>Ingredients</strong><span>Log each lot when it arrives</span></li>
+            <li><strong>Production</strong><span>Follow your recipe on a worksheet</span></li>
+            <li><strong>Batch</strong><span>Every batch records the lots used</span></li>
+            <li><strong>Shipment</strong><span>Log what you shipped and print a delivery note with lot codes</span></li>
+            <li><strong>Customer</strong><span>A traceable lot code on every delivery</span></li>
+        </ol>
+    </section>
+
+    <!-- Problem -->
+    <section class="section section--alt" id="problem">
+        <div class="section-inner">
+            <h2>When a customer or supplier asks "what went into this?", you need an answer</h2>
+            <p>Many small food makers keep lot codes on paper, in spreadsheets or in memory. That works until a supplier issues a notice or a retailer asks for your food production records. Then you are digging through receipts to work out which ingredient lots went into which batches and where those batches went.</p>
+            <p>WhatsFresh keeps those records connected as you work, so the answer is already there.</p>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section" id="benefits">
+        <div class="section-inner benefit">
+            <div>
+                <h2>Know Where Every Ingredient Went</h2>
+                <p>Log each ingredient lot when it arrives: supplier, lot code, quantity, date. When you make a batch, its recipe maps in the lots you used. This food traceability software gives you the link from any ingredient lot to every batch it ended up in.</p>
+            </div>
+            <img src="/features/ingredient-traceability/images/screenshot.png" width="1092" height="528" loading="lazy" alt="WhatsFresh ingredient traceability screen showing ingredient lots linked to production batches">
+        </div>
+    </section>
+
+    <section class="section section--alt" id="recall">
+        <div class="section-inner benefit">
+            <div>
+                <h2>Be Ready for a Recall</h2>
+                <p>If a supplier flags an ingredient lot, trace it forward and see what is affected:</p>
+                <ul>
+                    <li>the ingredient lots involved</li>
+                    <li>the production batches that used them</li>
+                    <li>the products made</li>
+                    <li>the customers who received them</li>
+                </ul>
+                <p>Recall management software does not have to be an enterprise project. You get the list from records you already keep.</p>
+            </div>
+            <div>
+                <!-- TODO(task 613): recalls screenshot omitted: its text mentions QuickBooks. Recapture, then add back. -->
+                <!-- VIDEO SLOT 3 (recall/trace): trace a lot forward. Uncomment when site/videos/trace-lot-forward.mp4 and .webm exist.
+                <video muted loop playsinline preload="none" poster="/videos/trace-lot-forward.jpg" aria-label="Tracing an ingredient lot forward to batches and customers">
+                    <source src="/videos/trace-lot-forward.webm" type="video/webm">
+                    <source src="/videos/trace-lot-forward.mp4" type="video/mp4">
+                </video>
+                -->
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="batch-records">
+        <div class="section-inner benefit">
+            <div>
+                <h2>Simple Batch Records</h2>
+                <p>Create a batch in three clicks: Product Type, Product, Batch. Ingredients map in from your recipe, then you print a worksheet showing exactly what went into the batch and log tasks and readings as you go. It is batch tracking software that fits how a small kitchen or shop actually works, and the result is a clean set of food production records.</p>
+            </div>
+            <img src="/features/production-worksheets/images/screenshot.png" width="909" height="680" loading="lazy" alt="WhatsFresh production worksheet listing the ingredients and lot codes used in a batch">
+        </div>
+    </section>
+
+    <section class="section section--alt" id="shipments">
+        <div class="section-inner benefit">
+            <div>
+                <h2>Shipment Tracking</h2>
+                <p>The shipments page logs who received which batch. When you ship, record it. The delivery note then prints the product, lot code and quantity, with print and CSV options, so every delivery carries a traceable lot code.</p>
+                <p class="fine-print">WhatsFresh records shipments and prints delivery notes. It is not invoicing software, so keep invoicing in your accounting software.</p>
+            </div>
+            <div>
+                <!-- TODO(task 613): replace placeholder with a Shipments page / Delivery note screenshot (Demo-only data) when captured. -->
+                <div class="screenshot-placeholder" role="img" aria-label="Placeholder for a Shipments page and delivery note screenshot">Screenshot coming soon: the Shipments page and printed delivery note</div>
+                <!-- VIDEO SLOT 2 (shipments): record a shipment and print a delivery note. Uncomment when site/videos/ship-delivery-note.mp4 and .webm exist.
+                <video muted loop playsinline preload="none" poster="/videos/ship-delivery-note.jpg" aria-label="Recording a shipment and printing a delivery note">
+                    <source src="/videos/ship-delivery-note.webm" type="video/webm">
+                    <source src="/videos/ship-delivery-note.mp4" type="video/mp4">
+                </video>
+                -->
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="small-business">
+        <div class="section-inner">
+            <h2>Built for Small Food Businesses</h2>
+            <p>Practical traceability without enterprise cost and complexity. No consultants, no per-seat fees, and no big-company food manufacturing software you will never fully use. It is small food manufacturer software that you can set up and run yourself.</p>
+            <p>WhatsFresh is a good fit for:</p>
+            <ul class="maker-list">
+                <li>Sauce makers</li>
+                <li>Bakers</li>
+                <li>Jam makers</li>
+                <li>Spice companies</li>
+                <li>Cottage food businesses</li>
+                <li>Small manufacturers</li>
+            </ul>
         </div>
     </section>
 
     <!-- Quick Features Overview -->
     <section class="features" id="features">
         <div class="features-header">
-            <h2>These Powerful Features (and more to come!)</h2>
-            <p>Everything you need to build, manage, and trace your food production.</p>
+            <h2>What You Get</h2>
+            <p>Lot tracking software and batch management tools, with more to come.</p>
         </div>
-
         <div class="features-grid" id="features-grid">
             <!-- Dynamically populated by loadFeatures() -->
         </div>
@@ -55,7 +186,6 @@
             <h2>How It Works</h2>
             <p>From setup to shelf-ready traceability—six steps, no consultants required.</p>
         </div>
-
         <div class="steps-list">
             <div class="step">
                 <div class="step-number">1</div>
@@ -104,30 +234,34 @@
 
     <!-- Pricing -->
     <section class="pricing" id="pricing">
+        <h2>Simple Pricing for Small Food Makers</h2>
+        <p class="pricing-lead">One plan with everything included. Try it free for 30 days.</p>
         <div class="pricing-card">
             <p class="pricing-eyebrow">Pricing</p>
             <p class="pricing-amount">$30<span class="pricing-period">/month</span></p>
             <p class="pricing-alt">or $300 per year</p>
             <p class="pricing-tagline">That's it. Simple.</p>
             <p class="pricing-detail">No tiers. No per-seat fees. No surprises.</p>
-            <a href="https://v2.whatsfresh.app/register" class="cta-button">Get Started</a>
+            <!-- TODO(task 613): placeholder trial link, see hero CTA. -->
+            <a href="https://v2.whatsfresh.app/register" class="cta-button">Start Free Trial</a>
         </div>
     </section>
 
     <!-- CTA Section -->
     <section class="cta-section">
-        <h2>Ready to Simplify Your Production?</h2>
-        <p>Join food makers who are managing batches faster and smarter.</p>
+        <h2>Ready to Know Where Every Ingredient Went?</h2>
+        <p>Start your 30-day free trial and log your first batch today.</p>
         <div class="hero-buttons">
-            <a href="https://v2.whatsfresh.app/register" class="cta-button">Get Started</a>
+            <!-- TODO(task 613): placeholder trial link, see hero CTA. -->
+            <a href="https://v2.whatsfresh.app/register" class="cta-button">Start Free Trial</a>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 What's Fresh. All rights reserved. · <a href="/privacy.html" style="color:inherit">Privacy</a></p>
     </footer>
-
     <script src="/js/features.js"></script>
     <script src="/js/countdown.js"></script>
 </body>
