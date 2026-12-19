@@ -99,7 +99,7 @@ async function loadFeatureDetail(featureName) {
             <div class="flow-arrow">→</div>
             <div class="flow-step" style="background: #fcc;">Issue Recall</div>
           </div>
-          <p style="margin-top: 1rem; color: #666;">Instead of manually checking notebooks and spreadsheets, What's Fresh instantly identifies every batch and product affected. For FDA compliance and recalls, this isn't just helpful—it's essential.</p>
+          <p style="margin-top: 1rem; color: #666;">Instead of manually checking notebooks and spreadsheets, Whatsfresh instantly identifies every batch and product affected. For FDA compliance and recalls, this isn't just helpful—it's essential.</p>
         </div>
       </div>
 
