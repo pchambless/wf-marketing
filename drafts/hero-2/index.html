@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Whatsfresh page draft 2</title>
+<!-- Draft only. drafts/ is outside site/, so it is never deployed. If adopted, self-host the font. -->
+<!-- Idea: the five steps are five things on a kitchen shelf, named on the shelf edge. White stickers carry the lot codes from one to the next. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<style>
+:root {
+    color-scheme: light;
+    --celery: #e2f1c8;
+    --butter: #ffdb58;
+    --butter-lip: #fff0b3;
+    --leaf: #1a7a42;
+    --leaf-hover: #14653a;
+    --ink: #173d2a;
+    --head: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif;
+    --objects: 250px;
+}
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+body { font: 18px/1.5 'Sofia Sans', 'Segoe UI', sans-serif; color: var(--ink); background: #fff; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: max(20px, 4vw); }
+
+.top { background: #fff; position: sticky; top: 0; z-index: 10; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 25px; font-weight: 700; letter-spacing: -.01em; }
+.logo i { width: 34px; height: 34px; border-radius: 8px; background: var(--leaf); color: #fff; display: grid; place-items: center; font-style: normal; }
+nav { display: flex; align-items: center; gap: 30px; }
+nav a { text-decoration: none; padding-block: 9px; }
+nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+nav .login { border: 1.5px solid #86a68f; border-radius: 6px; padding: 7px 20px; font-weight: 600; }
+nav .login:hover { border-color: var(--ink); text-decoration: none; }
+
+.hero { background: var(--celery); }
+.pitch { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 64px; align-items: end; padding-block: 44px 36px; }
+h1 { font: 800 clamp(42px, 5.6vw, 74px)/.98 var(--head); letter-spacing: -.012em; text-wrap: balance; }
+.sub { font-size: 20px; line-height: 1.45; }
+.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-block: 22px 14px; }
+.go { background: var(--leaf); color: #fff; border-radius: 6px; padding: 14px 28px; font-size: 19px; font-weight: 700; text-decoration: none; }
+.go:hover { background: var(--leaf-hover); }
+.see { font-weight: 600; padding-block: 10px; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.see:hover { text-decoration-thickness: 3px; }
+.makers { font-size: 16px; }
+
+/* The shelf: objects stand on the yellow edge, which starts exactly at their feet */
+.shelf { position: relative; }
+.shelf::before { content: ''; position: absolute; inset: var(--objects) 0 0; background: var(--butter); border-top: 10px solid var(--butter-lip); }
+.shelf ol { position: relative; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+.shelf svg { display: block; width: 100%; height: var(--objects); }
+text { font-family: var(--head); font-weight: 700; fill: var(--ink); }
+.step { padding-block: 26px 30px; font-size: 16px; line-height: 1.35; }
+.step strong { display: block; font: 800 26px/1.15 var(--head); margin-bottom: 3px; }
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 68px; }
+h2 { font: 800 clamp(31px, 3.7vw, 48px)/1.03 var(--head); letter-spacing: -.008em; text-wrap: balance; }
+.block { padding-block: 72px; }
+.block p, .block li { max-width: 68ch; }
+.problem h2 { max-width: 21em; margin-bottom: 20px; }
+.problem p + p { margin-top: 14px; }
+
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 56px; align-items: center; }
+.pair h2, .makers-block h2 { margin-bottom: 16px; }
+.pair p + p { margin-top: 14px; }
+.pair img { display: block; width: 100%; height: auto; border: 1px solid #c5d6c4; border-radius: 4px; }
+.pair ul { margin: 12px 0 16px; padding-left: 1.1em; }
+.pair li { padding-block: 3px; }
+.pair li::marker { color: var(--leaf); }
+
+.recall { background: var(--celery); }
+.trace { display: block; width: 100%; height: auto; }
+.trace text { font-family: var(--head); font-weight: 800; fill: var(--ink); }
+.trace .label { text-anchor: middle; }
+.trace .code { fill: #c22f16; }
+
+.makers-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+.maker-list { list-style: none; padding: 0; columns: 2; column-gap: 32px; margin-top: 12px; }
+.maker-list li { font: 700 27px/1.2 var(--head); padding-block: 7px; break-inside: avoid; }
+
+.how { background: var(--celery); }
+.how .lead { margin-top: 10px; }
+.how ol { list-style: none; padding: 0; counter-reset: n; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 44px; margin-top: 36px; }
+.how li { counter-increment: n; position: relative; padding-left: 50px; }
+.how li::before { content: counter(n); position: absolute; left: 0; top: -5px; font: 800 48px/1 var(--head); color: var(--leaf); }
+h3 { font: 800 25px/1.15 var(--head); margin-bottom: 4px; }
+h3 span { font: 400 16px/1.2 'Sofia Sans', sans-serif; white-space: nowrap; }
+
+.also h2 { margin-bottom: 26px; }
+.also dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; }
+.also dt { font: 800 23px/1.2 var(--head); }
+.also dd { margin: 2px 0 0; }
+
+.pricing { background: var(--butter); border-top: 10px solid var(--butter-lip); }
+.pricing .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.pricing .lead { font-size: 20px; margin-top: 14px; }
+.sticker { background: #fff; border-radius: 4px; padding: 30px 34px 34px; }
+.amount { font: 800 104px/.9 var(--head); letter-spacing: -.02em; }
+.amount span { font-size: 34px; letter-spacing: 0; }
+.sticker .year { font-size: 20px; margin-top: 8px; }
+.sticker .tagline { font-weight: 700; margin-top: 16px; }
+.sticker .go { display: inline-block; margin-top: 22px; }
+
+.last { background: var(--celery); }
+.last p { font-size: 20px; margin: 14px 0 24px; }
+.last .go { display: inline-block; }
+footer { padding-block: 26px; font-size: 16px; }
+
+@media (max-width: 960px) {
+    .pitch { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 30px 28px; }
+    .sub { max-width: 36em; }
+    .pair, .makers-block, .pricing .wrap { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .how ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .block { padding-block: 54px; }
+    /* Each object gets its own short shelf, name beside it */
+    .shelf::before { display: none; }
+    .shelf ol { grid-template-columns: minmax(0, 1fr); gap: 0; padding-inline: 0; }
+    .shelf li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: end; padding: 20px max(20px, 4vw) 0; border-bottom: 12px solid var(--butter); }
+    .shelf svg { height: 190px; }
+    .step { padding-block: 0 20px; }
+}
+@media (max-width: 640px) {
+    .top { position: static; }
+    .top .wrap { flex-wrap: wrap; padding-block: 12px 4px; }
+    nav { display: contents; }
+    nav .login { order: 1; }
+    nav a:not(.login) { order: 3; }
+    .top .wrap::after { content: ''; order: 2; flex-basis: 100%; height: 4px; }
+    .sub { font-size: 18px; }
+    .shelf li { grid-template-columns: 170px minmax(0, 1fr); gap: 16px; }
+    .shelf svg { height: 176px; }
+    section[id] { scroll-margin-top: 0; }
+    .how ol, .also dl { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .maker-list li { font-size: 23px; }
+    .sticker { padding: 24px; }
+    .amount { font-size: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+    <div class="wrap">
+        <div class="logo"><i aria-hidden="true">W</i>Whatsfresh</div>
+        <nav>
+            <a href="#benefits">Benefits</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#pricing">Pricing</a>
+            <a class="login" href="https://v2.whatsfresh.app/login">Login</a>
+        </nav>
+    </div>
+</header>
+<main>
+<section class="hero">
+    <div class="wrap pitch">
+        <h1>Food Traceability and Batch Management That Won&rsquo;t Break the Bank</h1>
+        <div>
+            <p class="sub">Track ingredients, production batches, shipments and recalls in one place. Built for specialty food producers and small manufacturers.</p>
+            <div class="buttons">
+                <a class="go" href="https://v2.whatsfresh.app/register">Start Free Trial</a>
+                <a class="see" href="#how-it-works">See How It Works</a>
+            </div>
+            <p class="makers">Made for sauce makers, bakers and jam makers. 30&#8209;day free trial, then $30 a month.</p>
+        </div>
+    </div>
+    <div class="shelf">
+    <ol class="wrap" aria-label="How Whatsfresh follows your food">
+        <li>
+            <svg viewBox="0 0 220 240" preserveAspectRatio="xMinYMax meet" role="img" aria-label="A crate of red peppers with a lot code sticker">
+                <defs>
+                    <g id="pepper">
+                        <path d="M0 0C12-14 34-12 46 2C58 18 66 40 92 50C64 62 30 54 12 34C2 22-6 10 0 0Z" fill="#dd3b20"/>
+                        <path d="M10 3C22-2 32 3 40 14" stroke="#ff8a66" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <path d="M6 6C-2 4-4-4 2-9C8-11 14-9 16-6C14 0 11 4 6 6Z" fill="#5c9a2f"/>
+                        <path d="M3-5C-3-10-5-15-4-21" stroke="#5c9a2f" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    </g>
+                </defs>
+                <g id="crate">
+                <use href="#pepper" transform="translate(66 78) rotate(-14)"/>
+                <use href="#pepper" transform="translate(150 74) scale(-1 1) rotate(4)"/>
+                <use href="#pepper" transform="translate(34 100) rotate(8)"/>
+                <use href="#pepper" transform="translate(190 98) scale(-1 1) rotate(2)"/>
+                <use href="#pepper" transform="translate(88 104) rotate(-8)"/>
+                <rect x="8" y="126" width="204" height="114" fill="#a96f35"/>
+                <g fill="#e0ac6c"><rect x="2" y="124" width="216" height="34" rx="2"/><rect x="2" y="164" width="216" height="34" rx="2"/><rect x="2" y="204" width="216" height="36" rx="2"/></g>
+                <g fill="#c78d4c"><rect x="2" y="124" width="16" height="116"/><rect x="202" y="124" width="16" height="116"/></g>
+                <rect x="40" y="146" width="140" height="62" rx="3" fill="#fff"/>
+                <text x="52" y="171" font-size="20">Red peppers</text>
+                <text x="52" y="196" font-size="21" style="fill:#c22f16">RP-261028-1</text>
+                </g>
+            </svg>
+            <div class="step"><strong>Ingredients</strong>Log each lot when it arrives</div>
+        </li>
+        <li>
+            <svg viewBox="0 0 220 240" preserveAspectRatio="xMinYMax meet" role="img" aria-label="A worksheet on a clipboard listing the lot codes of three ingredients">
+                <rect x="4" y="14" width="194" height="226" rx="8" fill="#3f8fa8"/>
+                <rect x="16" y="34" width="170" height="194" fill="#fff"/>
+                <path d="M66 24Q66 16 74 16H84Q86 2 101 2T118 16H128Q136 16 136 24V42H66Z" fill="#c9d3d0"/><circle cx="101" cy="14" r="5" fill="#3f8fa8"/>
+                <text x="28" y="70" font-size="20" style="font-weight:800">Hot Pepper Jelly</text>
+                <path d="M28 80H174" stroke="#173d2a" stroke-width="2"/>
+                <g font-size="17">
+                    <text x="50" y="104">Red peppers</text><text x="50" y="123" style="fill:#c22f16">RP-261028-1</text>
+                    <text x="50" y="151">Cane sugar</text><text x="50" y="170" style="fill:#4a6a58">CS-261015-2</text>
+                    <text x="50" y="198">Cider vinegar</text><text x="50" y="217" style="fill:#4a6a58">CV-261020-1</text>
+                </g>
+                <path d="M28 104l5 6 9-13M28 151l5 6 9-13M28 198l5 6 9-13" stroke="#1a7a42" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="step"><strong>Production</strong>Follow your recipe on a worksheet</div>
+        </li>
+        <li>
+            <svg viewBox="0 0 220 240" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Jars of hot pepper jelly labeled with their batch number">
+                <defs>
+                    <g id="jar">
+                        <path d="M20 34H140C140 52 156 54 156 76V182Q156 200 138 200H22Q4 200 4 182V76C4 54 20 52 20 34Z" fill="#ee5a2b"/>
+                        <path d="M134 34H140C140 52 156 54 156 76V182Q156 200 138 200H128Q142 196 142 180V76C142 56 134 52 134 34Z" fill="#c93a1a"/>
+                        <g fill="#ffb562"><circle cx="40" cy="60" r="3.5"/><circle cx="82" cy="54" r="3"/><circle cx="112" cy="66" r="3.5"/><circle cx="58" cy="188" r="3"/><circle cx="104" cy="186" r="3.5"/></g>
+                        <g fill="#a82811"><path d="M60 62l11 3-3 6-11-3zM96 48l10-3 3 6-10 4zM30 184l10-3 3 6-11 3zM122 182l9 4-4 6-9-4z"/></g>
+                        <path d="M18 62C13 68 13 72 13 80" stroke="#ffd3b8" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        <rect x="12" y="4" width="136" height="32" rx="5" fill="#fff"/><path d="M12 25H148" stroke="#c9d3d0" stroke-width="3"/>
+                    </g>
+                </defs>
+                <use href="#jar" transform="translate(98 84) scale(.78)"/>
+                <use href="#jar" transform="translate(0 40)"/>
+                <rect x="4" y="128" width="152" height="82" fill="#fff"/>
+                <text x="80" y="155" font-size="22" text-anchor="middle" style="font-weight:800">Hot Pepper Jelly</text>
+                <path d="M18 165H142" stroke="#173d2a" stroke-width="2"/>
+                <text x="80" y="194" font-size="25" text-anchor="middle" style="fill:#c22f16;font-weight:800">PJ-261103-1</text>
+            </svg>
+            <div class="step"><strong>Batch</strong>Every batch records the lots used</div>
+        </li>
+        <li>
+            <svg viewBox="0 0 220 240" preserveAspectRatio="xMinYMax meet" role="img" aria-label="A shipping carton with a delivery note showing the batch number">
+                <path d="M4 94L26 66H214L194 94Z" fill="#efc48c"/>
+                <path d="M194 94L214 66V214L194 240Z" fill="#b87f42"/>
+                <rect x="4" y="94" width="190" height="146" fill="#dba564"/>
+                <path d="M84 94L102 66H128L112 94V120H84Z" fill="#f7e2bf"/>
+                <rect x="24" y="130" width="146" height="90" rx="2" fill="#fff"/>
+                <text x="36" y="154" font-size="19">Hot Pepper Jelly</text>
+                <text x="36" y="180" font-size="22" style="fill:#c22f16">PJ-261103-1</text>
+                <text x="36" y="206" font-size="19">12 jars</text>
+            </svg>
+            <div class="step"><strong>Shipment</strong>Log what you shipped and print a delivery note with lot codes</div>
+        </li>
+        <li>
+            <svg viewBox="0 0 220 240" preserveAspectRatio="xMinYMax meet" role="img" aria-label="A shop bag holding a jar from the same batch">
+                <g id="bag">
+                <path d="M56 70V46Q56 20 88 20T120 46V70" stroke="#2f7f98" stroke-width="7" fill="none"/>
+                <use href="#jar" transform="translate(68 22) scale(.62)"/>
+                <path d="M4 70H166V240H4Z" fill="#58a9c2"/>
+                <path d="M166 70L196 84V228L166 240Z" fill="#3f8fa8"/>
+                <path d="M40 70V44Q40 10 74 10T108 44V70" stroke="#2f7f98" stroke-width="7" fill="none"/>
+                </g>
+                <text x="85" y="122" font-size="29" text-anchor="middle" style="font-weight:800">Corner</text>
+                <text x="85" y="150" font-size="29" text-anchor="middle" style="font-weight:800">Market</text>
+                <rect x="20" y="172" width="130" height="38" rx="3" fill="#fff"/>
+                <text x="85" y="199" font-size="22" text-anchor="middle" style="fill:#c22f16">PJ-261103-1</text>
+            </svg>
+            <div class="step"><strong>Customer</strong>A traceable lot code on every delivery</div>
+        </li>
+    </ol>
+    </div>
+</section>
+<section class="block problem" id="problem">
+    <div class="wrap">
+        <h2>When a customer or supplier asks "what went into this?", you need an answer</h2>
+        <p>Many small food makers keep lot codes on paper, in spreadsheets or in memory. That works until a supplier issues a notice or a retailer asks for your food production records. Then you are digging through receipts to work out which ingredient lots went into which batches and where those batches went.</p>
+        <p>Whatsfresh keeps those records connected as you work, so the answer is already there.</p>
+    </div>
+</section>
+
+<section class="block" id="benefits" style="padding-top:0">
+    <div class="wrap pair">
+        <div>
+            <h2>Know Where Every Ingredient Went</h2>
+            <p>Log each ingredient lot when it arrives: supplier, lot code, quantity, date. When you make a batch, its recipe maps in the lots you used. This food traceability software gives you the link from any ingredient lot to every batch it ended up in.</p>
+        </div>
+        <a href="img/ingredient-traceability.png"><img src="img/ingredient-traceability.png" width="1400" height="781" loading="lazy" alt="Whatsfresh ingredient traceability screen showing ingredient lots linked to production batches"></a>
+    </div>
+</section>
+
+<section class="block recall" id="recall">
+    <div class="wrap pair">
+        <div>
+            <h2>Be Ready for a Recall</h2>
+            <p>If a supplier flags an ingredient lot, trace it forward and see what is affected:</p>
+            <ul>
+                <li>the ingredient lots involved</li>
+                <li>the production batches that used them</li>
+                <li>the products made</li>
+                <li>the customers who received them, when you log your shipments in Whatsfresh</li>
+            </ul>
+            <p>Log your shipments and the trace runs all the way from supplier to customer. If you track sales somewhere else, Whatsfresh still gives you the exact batch numbers to look up there.</p>
+            <p>Recall management software does not have to be an enterprise project.</p>
+        </div>
+        <svg class="trace" viewBox="0 0 640 400" role="img" aria-label="One lot of red peppers traced forward to two product batches, and from each batch to the shop that received it">
+            <g fill="none" stroke="#173d2a" stroke-width="4">
+                <path d="M200 240H244V100H300M244 240V310H300"/>
+                <path d="M400 100H520M400 310H520"/>
+            </g>
+            <use href="#crate" transform="translate(0 110) scale(.95)"/>
+            <use href="#jar" transform="translate(284 10) scale(.84)"/>
+            <use href="#jar" transform="translate(284 222) scale(.84)"/>
+            <use href="#bag" transform="translate(498 6) scale(.71)"/>
+            <use href="#bag" transform="translate(498 218) scale(.71)"/>
+            <g fill="#fff"><path d="M287 82H415V150H287ZM287 294H415V362H287Z"/><rect x="507" y="130" width="102" height="30" rx="2"/><rect x="507" y="342" width="102" height="30" rx="2"/></g>
+            <g class="label" font-size="21">
+                <text x="351" y="110">Pepper Jelly</text><text class="code" x="351" y="138">PJ-261103-1</text>
+                <text x="351" y="322">Hot Sauce</text><text class="code" x="351" y="350">HS-261109-1</text>
+                <text x="558" y="90">Corner</text><text x="558" y="112">Market</text>
+                <text x="558" y="302">Hilltop</text><text x="558" y="324">Foods</text>
+            </g>
+            <g class="label" font-size="18"><text class="code" x="558" y="151">PJ-261103-1</text><text class="code" x="558" y="363">HS-261109-1</text></g>
+        </svg>
+    </div>
+</section>
+
+<section class="block" id="batch-records">
+    <div class="wrap pair">
+        <div>
+            <h2>Simple Batch Records</h2>
+            <p>Create a batch in three clicks: Product Type, Product, Batch. Ingredients map in from your recipe, then you print a worksheet showing exactly what went into the batch and log tasks and readings as you go. It is batch tracking software that fits how a small kitchen or shop actually works, and the result is a clean set of food production records.</p>
+        </div>
+        <a href="img/production-worksheets.png"><img src="img/production-worksheets.png" width="1400" height="1578" loading="lazy" alt="Whatsfresh production worksheet listing the ingredients and lot codes used in a batch"></a>
+    </div>
+</section>
+
+<section class="block" id="shipments" style="padding-top:0">
+    <div class="wrap pair">
+        <div>
+            <h2>Shipment Tracking</h2>
+            <p>The shipments page logs who received which batch. When you ship, record it. The delivery note then prints the product, lot code and quantity, with print and CSV options, so every delivery carries a traceable lot code.</p>
+            <p>This isn&rsquo;t accounting software, and you don&rsquo;t have to change how you invoice. Just record who got which batch.</p>
+        </div>
+        <a href="img/shipments.png"><img src="img/shipments.png" width="1400" height="678" loading="lazy" alt="Whatsfresh delivery note for a shipment, listing the product, its lot code, FSMA lot code and quantity"></a>
+    </div>
+</section>
+
+<section class="block how" id="how-it-works">
+    <div class="wrap">
+        <h2>How It Works</h2>
+        <p class="lead">From setup to shelf-ready traceability&mdash;six steps, no consultants required.</p>
+        <ol>
+            <li><h3>Set Up Your Business <span>as needed</span></h3><p>Product Lines (and their tasks), Products, Ingredients, and recipes.</p></li>
+            <li><h3>Log Incoming Ingredients <span>ongoing</span></h3><p>Record ingredient batches as they arrive: supplier, lot code, quantity, date. Or plan a whole shopping trip, print the list, and record every lot when you get back.</p></li>
+            <li><h3>Create Your Batch <span>per production run</span></h3><p>Three clicks: Product Type &rarr; Product &rarr; Batch.</p></li>
+            <li><h3>Map Ingredients</h3><p>Ingredients map in automatically from your recipe.</p></li>
+            <li><h3>Produce &amp; Document</h3><p>Print a worksheet showing exactly what went into the batch. Log tasks and readings as you go&mdash;whoever's on the floor that day.</p></li>
+            <li><h3>Trace Confidently</h3><p>Recall or audit? Full forward/backward traceability.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="block" id="small-business">
+    <div class="wrap makers-block">
+        <div>
+            <h2>Built for Small Food Businesses</h2>
+            <p>Practical traceability without enterprise cost and complexity. No consultants, no per-seat fees, and no big-company food manufacturing software you will never fully use. It is small food manufacturer software that you can set up and run yourself.</p>
+        </div>
+        <div>
+            <p>Whatsfresh is a good fit for:</p>
+            <ul class="maker-list">
+                <li>Sauce makers</li><li>Bakers</li><li>Jam makers</li><li>Spice companies</li><li>Cottage food businesses</li><li>Small manufacturers</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- One line per feature, no pictures. Co-Pack and Resell join once a maker is really using them. -->
+<section class="block also" id="features" style="padding-top:0">
+    <div class="wrap">
+        <h2>Also Included</h2>
+        <dl>
+            <div><dt>Shopping trips</dt><dd>Plan the run, print the list, then record every lot you bought in one place.</dd></div>
+            <div><dt>Written recall plan</dt><dd>Fill in a few blanks and print a plan you can keep on hand or show an inspector.</dd></div>
+            <div><dt>Practice drills</dt><dd>Run a practice recall on any lot, before it&rsquo;s real.</dd></div>
+            <div><dt>Quick edits</dt><dd>See your records in a grid and click any row to edit it.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="block pricing" id="pricing">
+    <div class="wrap">
+        <div>
+            <h2>Simple Pricing for Small Food Makers</h2>
+            <p class="lead">One plan with everything included. Try it free for 30 days.</p>
+        </div>
+        <div class="sticker">
+            <p class="amount">$30<span>/month</span></p>
+            <p class="year">or $300 per year</p>
+            <p class="tagline">That's it. Simple.</p>
+            <p>No tiers. No per-seat fees. No surprises.</p>
+            <a class="go" href="https://v2.whatsfresh.app/register">Start Free Trial</a>
+        </div>
+    </div>
+</section>
+
+<section class="block last">
+    <div class="wrap">
+        <h2>Ready to Know Where Every Ingredient Went?</h2>
+        <p>Start your 30-day free trial and log your first batch today.</p>
+        <a class="go" href="https://v2.whatsfresh.app/register">Start Free Trial</a>
+    </div>
+</section>
+</main>
+<footer>
+    <div class="wrap">&copy; 2026 Whatsfresh. All rights reserved. <a href="https://www.whatsfresh.app/privacy.html">Privacy</a></div>
+</footer>
+</body>
+</html>

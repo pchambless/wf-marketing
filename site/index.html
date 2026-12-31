@@ -13,7 +13,9 @@
     <meta property="og:url" content="https://www.whatsfresh.app/">
     <meta property="og:image" content="https://www.whatsfresh.app/features/ingredient-traceability/images/screenshot.png">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preload" href="/fonts/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/home.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -33,235 +35,283 @@
     </script>
 </head>
 <body>
-    <!-- Countdown banner - hidden until launch.json loads successfully, filled by js/countdown.js -->
-    <div id="countdown-banner" class="countdown-banner"></div>
-    <!-- Header -->
-    <header>
-        <div class="logo">
-            <div class="logo-icon" aria-hidden="true">W</div>
-            Whatsfresh
-        </div>
+<header class="top">
+    <div class="wrap">
+        <div class="logo"><i aria-hidden="true">W</i>Whatsfresh</div>
         <nav>
             <a href="#benefits">Benefits</a>
             <a href="#how-it-works">How It Works</a>
             <a href="#pricing">Pricing</a>
-            <a href="https://v2.whatsfresh.app/login" class="cta-button">Login</a>
+            <a class="login" href="https://v2.whatsfresh.app/login">Login</a>
         </nav>
-    </header>
-    <main>
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Food Traceability and Batch Management for Small Food Makers</h1>
-            <p class="hero-subtitle">
-                Track ingredients, production batches, shipments and recalls in one place. Built for specialty food producers and small manufacturers.
-            </p>
-            <div class="hero-buttons">
-                <!-- TODO(task 613): Start Free Trial target is a placeholder. Currently the existing self-signup link; point at the 30-day trial signup when it exists. -->
-                <a href="https://v2.whatsfresh.app/register" class="button-primary">Start Free Trial</a>
-                <a href="#how-it-works" class="button-secondary">See How It Works</a>
+    </div>
+</header>
+<main>
+<!-- The five steps are five things on a kitchen shelf; white stickers carry the lot codes from one to the next. -->
+<section class="hero">
+    <div class="wrap pitch">
+        <h1>Food Traceability and Batch Management That Won&rsquo;t Break the Bank</h1>
+        <div>
+            <p class="sub">Track ingredients, production batches, shipments and recalls in one place. Built for specialty food producers and small manufacturers.</p>
+            <div class="buttons">
+                <!-- TODO(task 613): Start Free Trial (here, pricing and page end) uses the existing self-signup link; point at the 30-day trial signup when it exists. -->
+                <a class="go" href="https://v2.whatsfresh.app/register">Start Free Trial</a>
+                <a class="see" href="#how-it-works">See How It Works</a>
             </div>
-            <p class="hero-makers">Made for sauce makers, bakers and jam makers. 30-day free trial.</p>
+            <p class="makers">Made for sauce makers, bakers and jam makers. 30&#8209;day free trial, then $30 a month.</p>
         </div>
-        <!-- VIDEO SLOT 1 (hero): ingredients to batch. Uncomment when site/videos/hero-ingredients-to-batch.mp4 and .webm exist.
-        <video class="hero-video" muted loop playsinline preload="none" poster="/videos/hero-ingredients-to-batch.jpg" aria-label="Mapping ingredient lots into a production batch">
-            <source src="/videos/hero-ingredients-to-batch.webm" type="video/webm">
-            <source src="/videos/hero-ingredients-to-batch.mp4" type="video/mp4">
-        </video>
-        -->
-        <ol class="trace-flow" aria-label="How Whatsfresh follows your food">
-            <li><strong>Ingredients</strong><span>Log each lot when it arrives</span></li>
-            <li><strong>Production</strong><span>Follow your recipe on a worksheet</span></li>
-            <li><strong>Batch</strong><span>Every batch records the lots used</span></li>
-            <li><strong>Shipment</strong><span>Log what you shipped and print a delivery note with lot codes</span></li>
-            <li><strong>Customer</strong><span>A traceable lot code on every delivery</span></li>
+    </div>
+    <div class="shelf">
+    <ol class="wrap" aria-label="How Whatsfresh follows your food">
+        <li>
+            <svg viewBox="0 0 220 240" preserveAspectRatio="xMinYMax meet" role="img" aria-label="A crate of red peppers with a lot code sticker">
+                <defs>
+                    <g id="pepper">
+                        <path d="M0 0C12-14 34-12 46 2C58 18 66 40 92 50C64 62 30 54 12 34C2 22-6 10 0 0Z" fill="#dd3b20"/>
+                        <path d="M10 3C22-2 32 3 40 14" stroke="#ff8a66" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <path d="M6 6C-2 4-4-4 2-9C8-11 14-9 16-6C14 0 11 4 6 6Z" fill="#5c9a2f"/>
+                        <path d="M3-5C-3-10-5-15-4-21" stroke="#5c9a2f" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    </g>
+                </defs>
+                <g id="crate">
+                <use href="#pepper" transform="translate(66 78) rotate(-14)"/>
+                <use href="#pepper" transform="translate(150 74) scale(-1 1) rotate(4)"/>
+                <use href="#pepper" transform="translate(34 100) rotate(8)"/>
+                <use href="#pepper" transform="translate(190 98) scale(-1 1) rotate(2)"/>
+                <use href="#pepper" transform="translate(88 104) rotate(-8)"/>
+                <rect x="8" y="126" width="204" height="114" fill="#a96f35"/>
+                <g fill="#e0ac6c"><rect x="2" y="124" width="216" height="34" rx="2"/><rect x="2" y="164" width="216" height="34" rx="2"/><rect x="2" y="204" width="216" height="36" rx="2"/></g>
+                <g fill="#c78d4c"><rect x="2" y="124" width="16" height="116"/><rect x="202" y="124" width="16" height="116"/></g>
+                <rect x="40" y="146" width="140" height="62" rx="3" fill="#fff"/>
+                <text x="52" y="171" font-size="20">Red peppers</text>
+                <text x="52" y="196" font-size="21" style="fill:#c22f16">RP-261028-1</text>
+                </g>
+            </svg>
+            <div class="step"><strong>Ingredients</strong>Log each lot when it arrives</div>
+        </li>
+        <li>
+            <svg viewBox="0 0 220 240" preserveAspectRatio="xMinYMax meet" role="img" aria-label="A worksheet on a clipboard listing the lot codes of three ingredients">
+                <rect x="4" y="14" width="194" height="226" rx="8" fill="#3f8fa8"/>
+                <rect x="16" y="34" width="170" height="194" fill="#fff"/>
+                <path d="M66 24Q66 16 74 16H84Q86 2 101 2T118 16H128Q136 16 136 24V42H66Z" fill="#c9d3d0"/><circle cx="101" cy="14" r="5" fill="#3f8fa8"/>
+                <text x="28" y="70" font-size="20" style="font-weight:800">Hot Pepper Jelly</text>
+                <path d="M28 80H174" stroke="#173d2a" stroke-width="2"/>
+                <g font-size="17">
+                    <text x="50" y="104">Red peppers</text><text x="50" y="123" style="fill:#c22f16">RP-261028-1</text>
+                    <text x="50" y="151">Cane sugar</text><text x="50" y="170" style="fill:#4a6a58">CS-261015-2</text>
+                    <text x="50" y="198">Cider vinegar</text><text x="50" y="217" style="fill:#4a6a58">CV-261020-1</text>
+                </g>
+                <path d="M28 104l5 6 9-13M28 151l5 6 9-13M28 198l5 6 9-13" stroke="#1a7a42" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="step"><strong>Production</strong>Follow your recipe on a worksheet</div>
+        </li>
+        <li>
+            <svg viewBox="0 0 220 240" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Jars of hot pepper jelly labeled with their batch number">
+                <defs>
+                    <g id="jar">
+                        <path d="M20 34H140C140 52 156 54 156 76V182Q156 200 138 200H22Q4 200 4 182V76C4 54 20 52 20 34Z" fill="#ee5a2b"/>
+                        <path d="M134 34H140C140 52 156 54 156 76V182Q156 200 138 200H128Q142 196 142 180V76C142 56 134 52 134 34Z" fill="#c93a1a"/>
+                        <g fill="#ffb562"><circle cx="40" cy="60" r="3.5"/><circle cx="82" cy="54" r="3"/><circle cx="112" cy="66" r="3.5"/><circle cx="58" cy="188" r="3"/><circle cx="104" cy="186" r="3.5"/></g>
+                        <g fill="#a82811"><path d="M60 62l11 3-3 6-11-3zM96 48l10-3 3 6-10 4zM30 184l10-3 3 6-11 3zM122 182l9 4-4 6-9-4z"/></g>
+                        <path d="M18 62C13 68 13 72 13 80" stroke="#ffd3b8" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        <rect x="12" y="4" width="136" height="32" rx="5" fill="#fff"/><path d="M12 25H148" stroke="#c9d3d0" stroke-width="3"/>
+                    </g>
+                </defs>
+                <use href="#jar" transform="translate(98 84) scale(.78)"/>
+                <use href="#jar" transform="translate(0 40)"/>
+                <rect x="4" y="128" width="152" height="82" fill="#fff"/>
+                <text x="80" y="155" font-size="22" text-anchor="middle" style="font-weight:800">Hot Pepper Jelly</text>
+                <path d="M18 165H142" stroke="#173d2a" stroke-width="2"/>
+                <text x="80" y="194" font-size="25" text-anchor="middle" style="fill:#c22f16;font-weight:800">PJ-261103-1</text>
+            </svg>
+            <div class="step"><strong>Batch</strong>Every batch records the lots used</div>
+        </li>
+        <li>
+            <svg viewBox="0 0 220 240" preserveAspectRatio="xMinYMax meet" role="img" aria-label="A shipping carton with a delivery note showing the batch number">
+                <path d="M4 94L26 66H214L194 94Z" fill="#efc48c"/>
+                <path d="M194 94L214 66V214L194 240Z" fill="#b87f42"/>
+                <rect x="4" y="94" width="190" height="146" fill="#dba564"/>
+                <path d="M84 94L102 66H128L112 94V120H84Z" fill="#f7e2bf"/>
+                <rect x="24" y="130" width="146" height="90" rx="2" fill="#fff"/>
+                <text x="36" y="154" font-size="19">Hot Pepper Jelly</text>
+                <text x="36" y="180" font-size="22" style="fill:#c22f16">PJ-261103-1</text>
+                <text x="36" y="206" font-size="19">12 jars</text>
+            </svg>
+            <div class="step"><strong>Shipment</strong>Log what you shipped and print a delivery note with lot codes</div>
+        </li>
+        <li>
+            <svg viewBox="0 0 220 240" preserveAspectRatio="xMinYMax meet" role="img" aria-label="A shop bag holding a jar from the same batch">
+                <g id="bag">
+                <path d="M56 70V46Q56 20 88 20T120 46V70" stroke="#2f7f98" stroke-width="7" fill="none"/>
+                <use href="#jar" transform="translate(68 22) scale(.62)"/>
+                <path d="M4 70H166V240H4Z" fill="#58a9c2"/>
+                <path d="M166 70L196 84V228L166 240Z" fill="#3f8fa8"/>
+                <path d="M40 70V44Q40 10 74 10T108 44V70" stroke="#2f7f98" stroke-width="7" fill="none"/>
+                </g>
+                <text x="85" y="122" font-size="29" text-anchor="middle" style="font-weight:800">Corner</text>
+                <text x="85" y="150" font-size="29" text-anchor="middle" style="font-weight:800">Market</text>
+                <rect x="20" y="172" width="130" height="38" rx="3" fill="#fff"/>
+                <text x="85" y="199" font-size="22" text-anchor="middle" style="fill:#c22f16">PJ-261103-1</text>
+            </svg>
+            <div class="step"><strong>Customer</strong>A traceable lot code on every delivery</div>
+        </li>
+    </ol>
+    </div>
+</section>
+<section class="block problem" id="problem">
+    <div class="wrap">
+        <h2>When a customer or supplier asks "what went into this?", you need an answer</h2>
+        <p>Many small food makers keep lot codes on paper, in spreadsheets or in memory. That works until a supplier issues a notice or a retailer asks for your food production records. Then you are digging through receipts to work out which ingredient lots went into which batches and where those batches went.</p>
+        <p>Whatsfresh keeps those records connected as you work, so the answer is already there.</p>
+    </div>
+</section>
+
+<section class="block" id="benefits" style="padding-top:0">
+    <div class="wrap pair">
+        <div>
+            <h2>Know Where Every Ingredient Went</h2>
+            <p>Log each ingredient lot when it arrives: supplier, lot code, quantity, date. When you make a batch, its recipe maps in the lots you used. This food traceability software gives you the link from any ingredient lot to every batch it ended up in.</p>
+        </div>
+        <a href="/features/ingredient-traceability/images/screenshot.png"><img src="/features/ingredient-traceability/images/screenshot.png" width="1400" height="781" loading="lazy" alt="Whatsfresh ingredient traceability screen showing ingredient lots linked to production batches"></a>
+    </div>
+</section>
+
+<section class="block recall" id="recall">
+    <div class="wrap pair">
+        <div>
+            <h2>Be Ready for a Recall</h2>
+            <p>If a supplier flags an ingredient lot, trace it forward and see what is affected:</p>
+            <ul>
+                <li>the ingredient lots involved</li>
+                <li>the production batches that used them</li>
+                <li>the products made</li>
+                <li>the customers who received them, when you log your shipments in Whatsfresh</li>
+            </ul>
+            <p>Log your shipments and the trace runs all the way from supplier to customer. If you track sales somewhere else, Whatsfresh still gives you the exact batch numbers to look up there.</p>
+            <p>Recall management software does not have to be an enterprise project.</p>
+        </div>
+        <svg class="trace" viewBox="0 0 640 400" role="img" aria-label="One lot of red peppers traced forward to two product batches, and from each batch to the shop that received it">
+            <g fill="none" stroke="#173d2a" stroke-width="4">
+                <path d="M200 240H244V100H300M244 240V310H300"/>
+                <path d="M400 100H520M400 310H520"/>
+            </g>
+            <use href="#crate" transform="translate(0 110) scale(.95)"/>
+            <use href="#jar" transform="translate(284 10) scale(.84)"/>
+            <use href="#jar" transform="translate(284 222) scale(.84)"/>
+            <use href="#bag" transform="translate(498 6) scale(.71)"/>
+            <use href="#bag" transform="translate(498 218) scale(.71)"/>
+            <g fill="#fff"><path d="M287 82H415V150H287ZM287 294H415V362H287Z"/><rect x="507" y="130" width="102" height="30" rx="2"/><rect x="507" y="342" width="102" height="30" rx="2"/></g>
+            <g class="label" font-size="21">
+                <text x="351" y="110">Pepper Jelly</text><text class="code" x="351" y="138">PJ-261103-1</text>
+                <text x="351" y="322">Hot Sauce</text><text class="code" x="351" y="350">HS-261109-1</text>
+                <text x="558" y="90">Corner</text><text x="558" y="112">Market</text>
+                <text x="558" y="302">Hilltop</text><text x="558" y="324">Foods</text>
+            </g>
+            <g class="label" font-size="18"><text class="code" x="558" y="151">PJ-261103-1</text><text class="code" x="558" y="363">HS-261109-1</text></g>
+        </svg>
+    </div>
+</section>
+
+<section class="block" id="batch-records">
+    <div class="wrap pair">
+        <div>
+            <h2>Simple Batch Records</h2>
+            <p>Create a batch in three clicks: Product Type, Product, Batch. Ingredients map in from your recipe, then you print a worksheet showing exactly what went into the batch and log tasks and readings as you go. It is batch tracking software that fits how a small kitchen or shop actually works, and the result is a clean set of food production records.</p>
+        </div>
+        <a href="/features/production-worksheets/images/screenshot.png"><img src="/features/production-worksheets/images/screenshot.png" width="1400" height="1578" loading="lazy" alt="Whatsfresh production worksheet listing the ingredients and lot codes used in a batch"></a>
+    </div>
+</section>
+
+<section class="block" id="shipments" style="padding-top:0">
+    <div class="wrap pair">
+        <div>
+            <h2>Shipment Tracking</h2>
+            <p>The shipments page logs who received which batch. When you ship, record it. The delivery note then prints the product, lot code and quantity, with print and CSV options, so every delivery carries a traceable lot code.</p>
+            <p>This isn&rsquo;t accounting software, and you don&rsquo;t have to change how you invoice. Just record who got which batch.</p>
+        </div>
+        <a href="/features/shipments/images/screenshot.png"><img src="/features/shipments/images/screenshot.png" width="1400" height="678" loading="lazy" alt="Whatsfresh delivery note for a shipment, listing the product, its lot code, FSMA lot code and quantity"></a>
+    </div>
+</section>
+
+<section class="block how" id="how-it-works">
+    <div class="wrap">
+        <h2>How It Works</h2>
+        <p class="lead">From setup to shelf-ready traceability&mdash;six steps, no consultants required.</p>
+        <ol>
+            <li><h3>Set Up Your Business <span>as needed</span></h3><p>Product Lines (and their tasks), Products, Ingredients, and recipes.</p></li>
+            <li><h3>Log Incoming Ingredients <span>ongoing</span></h3><p>Record ingredient batches as they arrive: supplier, lot code, quantity, date. Or plan a whole shopping trip, print the list, and record every lot when you get back.</p></li>
+            <li><h3>Create Your Batch <span>per production run</span></h3><p>Three clicks: Product Type &rarr; Product &rarr; Batch.</p></li>
+            <li><h3>Map Ingredients</h3><p>Ingredients map in automatically from your recipe.</p></li>
+            <li><h3>Produce &amp; Document</h3><p>Print a worksheet showing exactly what went into the batch. Log tasks and readings as you go&mdash;whoever's on the floor that day.</p></li>
+            <li><h3>Trace Confidently</h3><p>Recall or audit? Full forward/backward traceability.</p></li>
         </ol>
-    </section>
+    </div>
+</section>
 
-    <!-- Problem -->
-    <section class="section section--alt" id="problem">
-        <div class="section-inner">
-            <h2>When a customer or supplier asks "what went into this?", you need an answer</h2>
-            <p>Many small food makers keep lot codes on paper, in spreadsheets or in memory. That works until a supplier issues a notice or a retailer asks for your food production records. Then you are digging through receipts to work out which ingredient lots went into which batches and where those batches went.</p>
-            <p>Whatsfresh keeps those records connected as you work, so the answer is already there.</p>
-        </div>
-    </section>
-
-    <!-- Benefits -->
-    <section class="section" id="benefits">
-        <div class="section-inner benefit">
-            <div>
-                <h2>Know Where Every Ingredient Went</h2>
-                <p>Log each ingredient lot when it arrives: supplier, lot code, quantity, date. When you make a batch, its recipe maps in the lots you used. This food traceability software gives you the link from any ingredient lot to every batch it ended up in.</p>
-            </div>
-            <img src="/features/ingredient-traceability/images/screenshot.png" width="1092" height="528" loading="lazy" alt="Whatsfresh ingredient traceability screen showing ingredient lots linked to production batches">
-        </div>
-    </section>
-
-    <section class="section section--alt" id="recall">
-        <div class="section-inner benefit">
-            <div>
-                <h2>Be Ready for a Recall</h2>
-                <p>If a supplier flags an ingredient lot, trace it forward and see what is affected:</p>
-                <ul>
-                    <li>the ingredient lots involved</li>
-                    <li>the production batches that used them</li>
-                    <li>the products made</li>
-                    <li>the customers who received them</li>
-                </ul>
-                <p>Recall management software does not have to be an enterprise project. You get the list from records you already keep.</p>
-            </div>
-            <div>
-                <!-- TODO(task 613): recalls screenshot omitted: its text mentions QuickBooks. Recapture, then add back. -->
-                <!-- VIDEO SLOT 3 (recall/trace): trace a lot forward. Uncomment when site/videos/trace-lot-forward.mp4 and .webm exist.
-                <video muted loop playsinline preload="none" poster="/videos/trace-lot-forward.jpg" aria-label="Tracing an ingredient lot forward to batches and customers">
-                    <source src="/videos/trace-lot-forward.webm" type="video/webm">
-                    <source src="/videos/trace-lot-forward.mp4" type="video/mp4">
-                </video>
-                -->
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="batch-records">
-        <div class="section-inner benefit">
-            <div>
-                <h2>Simple Batch Records</h2>
-                <p>Create a batch in three clicks: Product Type, Product, Batch. Ingredients map in from your recipe, then you print a worksheet showing exactly what went into the batch and log tasks and readings as you go. It is batch tracking software that fits how a small kitchen or shop actually works, and the result is a clean set of food production records.</p>
-            </div>
-            <img src="/features/production-worksheets/images/screenshot.png" width="909" height="680" loading="lazy" alt="Whatsfresh production worksheet listing the ingredients and lot codes used in a batch">
-        </div>
-    </section>
-
-    <section class="section section--alt" id="shipments">
-        <div class="section-inner benefit">
-            <div>
-                <h2>Shipment Tracking</h2>
-                <p>The shipments page logs who received which batch. When you ship, record it. The delivery note then prints the product, lot code and quantity, with print and CSV options, so every delivery carries a traceable lot code.</p>
-                <p class="fine-print">Whatsfresh records shipments and prints delivery notes. It is not invoicing software, so keep invoicing in your accounting software.</p>
-            </div>
-            <div>
-                <img src="/features/shipments/images/screenshot.png" width="1085" height="411" loading="lazy" alt="Whatsfresh delivery note for a shipment, listing the product, its lot code, FSMA lot code and quantity">
-                <!-- VIDEO SLOT 2 (shipments): record a shipment and print a delivery note. Uncomment when site/videos/ship-delivery-note.mp4 and .webm exist.
-                <video muted loop playsinline preload="none" poster="/videos/ship-delivery-note.jpg" aria-label="Recording a shipment and printing a delivery note">
-                    <source src="/videos/ship-delivery-note.webm" type="video/webm">
-                    <source src="/videos/ship-delivery-note.mp4" type="video/mp4">
-                </video>
-                -->
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="small-business">
-        <div class="section-inner">
+<section class="block" id="small-business">
+    <div class="wrap makers-block">
+        <div>
             <h2>Built for Small Food Businesses</h2>
             <p>Practical traceability without enterprise cost and complexity. No consultants, no per-seat fees, and no big-company food manufacturing software you will never fully use. It is small food manufacturer software that you can set up and run yourself.</p>
+        </div>
+        <div>
             <p>Whatsfresh is a good fit for:</p>
             <ul class="maker-list">
-                <li>Sauce makers</li>
-                <li>Bakers</li>
-                <li>Jam makers</li>
-                <li>Spice companies</li>
-                <li>Cottage food businesses</li>
-                <li>Small manufacturers</li>
+                <li>Sauce makers</li><li>Bakers</li><li>Jam makers</li><li>Spice companies</li><li>Cottage food businesses</li><li>Small manufacturers</li>
             </ul>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Quick Features Overview -->
-    <section class="features" id="features">
-        <div class="features-header">
-            <h2>What You Get</h2>
-            <p>Lot tracking software and batch management tools, with more to come.</p>
-        </div>
-        <div class="features-grid" id="features-grid">
-            <!-- Dynamically populated by loadFeatures() -->
-        </div>
-    </section>
+<!-- One line per feature, no pictures. Co-Pack and Resell join once a maker is really using them. -->
+<section class="block also" id="features" style="padding-top:0">
+    <div class="wrap">
+        <h2>Also Included</h2>
+        <dl>
+            <div><dt>Shopping trips</dt><dd>Plan the run, print the list, then record every lot you bought in one place.</dd></div>
+            <div><dt>Written recall plan</dt><dd>Fill in a few blanks and print a plan you can keep on hand or show an inspector.</dd></div>
+            <div><dt>Practice drills</dt><dd>Run a practice recall on any lot, before it&rsquo;s real.</dd></div>
+            <div><dt>Quick edits</dt><dd>See your records in a grid and click any row to edit it.</dd></div>
+        </dl>
+    </div>
+</section>
 
-    <!-- How It Works -->
-    <section class="how-it-works" id="how-it-works">
-        <div class="features-header">
-            <h2>How It Works</h2>
-            <p>From setup to shelf-ready traceability—six steps, no consultants required.</p>
+<section class="block pricing" id="pricing">
+    <div class="wrap">
+        <div>
+            <h2>Simple Pricing for Small Food Makers</h2>
+            <p class="lead">One plan with everything included. Try it free for 30 days.</p>
         </div>
-        <div class="steps-list">
-            <div class="step">
-                <div class="step-number">1</div>
-                <div class="step-content">
-                    <h3>Set Up Your Business <span class="step-tag">as needed</span></h3>
-                    <p>Product Lines (and their tasks), Products, Ingredient Types, Ingredients,  and recipes.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-number">2</div>
-                <div class="step-content">
-                    <h3>Log Incoming Ingredients <span class="step-tag">ongoing</span></h3>
-                    <p>Record ingredient batches as they arrive: supplier, lot code, quantity, date. Or plan a whole shopping trip, print the list, and record every lot when you get back.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-number">3</div>
-                <div class="step-content">
-                    <h3>Create Your Batch <span class="step-tag">per production run</span></h3>
-                    <p>Three clicks: Product Type → Product → Batch.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-number">4</div>
-                <div class="step-content">
-                    <h3>Map Ingredients</h3>
-                    <p>Ingredients map in automatically from your recipe.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-number">5</div>
-                <div class="step-content">
-                    <h3>Produce &amp; Document</h3>
-                    <p>Print a worksheet showing exactly what went into the batch. Log tasks and readings as you go—whoever's on the floor that day.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-number">6</div>
-                <div class="step-content">
-                    <h3>Trace Confidently</h3>
-                    <p>Recall or audit? Full forward/backward traceability.</p>
-                </div>
-            </div>
+        <div class="sticker">
+            <p class="amount">$30<span>/month</span></p>
+            <p class="year">or $300 per year</p>
+            <p class="tagline">That's it. Simple.</p>
+            <p>No tiers. No per-seat fees. No surprises.</p>
+            <a class="go" href="https://v2.whatsfresh.app/register">Start Free Trial</a>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Pricing -->
-    <section class="pricing" id="pricing">
-        <h2>Simple Pricing for Small Food Makers</h2>
-        <p class="pricing-lead">One plan with everything included. Try it free for 30 days.</p>
-        <div class="pricing-card">
-            <p class="pricing-eyebrow">Pricing</p>
-            <p class="pricing-amount">$30<span class="pricing-period">/month</span></p>
-            <p class="pricing-alt">or $300 per year</p>
-            <p class="pricing-tagline">That's it. Simple.</p>
-            <p class="pricing-detail">No tiers. No per-seat fees. No surprises.</p>
-            <!-- TODO(task 613): placeholder trial link, see hero CTA. -->
-            <a href="https://v2.whatsfresh.app/register" class="cta-button">Start Free Trial</a>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
+<section class="block last">
+    <div class="wrap">
         <h2>Ready to Know Where Every Ingredient Went?</h2>
         <p>Start your 30-day free trial and log your first batch today.</p>
-        <div class="hero-buttons">
-            <!-- TODO(task 613): placeholder trial link, see hero CTA. -->
-            <a href="https://v2.whatsfresh.app/register" class="cta-button">Start Free Trial</a>
-        </div>
-    </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Whatsfresh. All rights reserved. · <a href="/privacy.html" style="color:inherit">Privacy</a></p>
-    </footer>
-    <script src="/js/features.js"></script>
-    <script src="/js/countdown.js"></script>
+        <a class="go" href="https://v2.whatsfresh.app/register">Start Free Trial</a>
+    </div>
+</section>
+</main>
+<footer>
+    <div class="wrap">
+        <ul>
+            <li><a href="/features/ingredient-traceability/">Ingredient traceability</a></li>
+            <li><a href="/features/batch-mapping/">Batch mapping</a></li>
+            <li><a href="/features/production-worksheets/">Production worksheets</a></li>
+            <li><a href="/features/shopping-trips/">Shopping trips</a></li>
+            <li><a href="/features/recalls/">Recalls</a></li>
+            <li><a href="/features/intuitive-interface/">Grid and form</a></li>
+        </ul>
+        &copy; 2026 Whatsfresh. All rights reserved. <a href="/privacy.html">Privacy</a>
+    </div>
+</footer>
 </body>
 </html>

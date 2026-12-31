@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Whatsfresh hero drafts compared</title>
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { font: 16px/1.5 system-ui, sans-serif; color: #222; background: #e9e9e9; padding: 20px; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 24px; }
+h1 { font-size: 18px; margin-bottom: 8px; }
+.frame { overflow: hidden; background: #fff; }
+iframe { display: block; border: 0; width: 1280px; height: 900px; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<main>
+    <section><h1>Draft 1, dark green: <a href="hero/">open full size</a></h1><div class="frame"><iframe src="hero/" title="Draft 1"></iframe></div></section>
+    <section><h1>Draft 2, lighter: <a href="hero-2/">open full size</a></h1><div class="frame"><iframe src="hero-2/" title="Draft 2"></iframe></div></section>
+</main>
+<script>
+const fit = () => document.querySelectorAll('.frame').forEach(f => {
+    const s = f.clientWidth / 1280;
+    f.firstChild.style.transform = `scale(${s})`;
+    f.style.height = 900 * s + 'px';
+});
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
