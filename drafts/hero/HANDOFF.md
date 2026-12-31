@@ -50,4 +50,4 @@ No commit or deploy without Paul's OK.
 - All pictures now follow that lot, and the recall section has a new one, `site/features/recalls/images/recall-report.png`. Dev gets the data from its nightly copy.
 - Task 1188 puts the tree report behind the "Rpt: Ingr Trace" button and drops "Rpt: Ingr Tree". After it ships, change that label in `scripts/retake-screenshots.mjs`.
 - The Batch Mapping feature page picture is retaken from the same jelly batch (`batch-mapping` in the script). Intuitive Interface (Spices) and Shopping Trips (Oct 28, Red Peppers) are retaken too, and Recall-Ready now shows the recall report. Its old Recall Plan picture is still in the folder, unused.
-- Committed locally; next is dev, then prod (Paul runs both). 12 Demo Account ingredients still have no purchase size, left as is for now.
+- Live on prod since 2026-12-31 (62bb637). All Demo Account food ingredients now have purchase sizes, and the Spices picture is retaken; that picture is committed, not deployed yet.
