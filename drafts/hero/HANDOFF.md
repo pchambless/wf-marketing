@@ -44,3 +44,10 @@ No commit or deploy without Paul's OK.
 - Decided: light only, no dark mode; "We're live!" banner off the home page (countdown.js and launch.json are now unused). Footer links keep the six feature pages reachable.
 - Left as they are: feature and privacy pages (old look, "Whatsfresh V2" header) and the commented-out video slots (in git history).
 - Committed 2026-12-31 with Paul's OK. To launch: `bash market-deploy dev`, look, then `bash market-deploy prod`.
+
+**Update: the pepper story is real Demo Account data (2026-12-31)**
+- Entered in the live app's Demo Account, meant to stay: Red Peppers lot RP-261028-1 -> Hot Pepper Jelly PJ-261103-1 -> Corner Market, and -> Hot Sauce HS-261109-1 -> Hilltop Foods. Same names and lot codes as the drawing in the recall section. No practice drill was needed or started.
+- All pictures now follow that lot, and the recall section has a new one, `site/features/recalls/images/recall-report.png`. Dev gets the data from its nightly copy.
+- Task 1188 puts the tree report behind the "Rpt: Ingr Trace" button and drops "Rpt: Ingr Tree". After it ships, change that label in `scripts/retake-screenshots.mjs`.
+- The Batch Mapping feature page picture is retaken from the same jelly batch (`batch-mapping` in the script). Intuitive Interface (Spices) and Shopping Trips (Oct 28, Red Peppers) are retaken too, and Recall-Ready now shows the recall report. Its old Recall Plan picture is still in the folder, unused.
+- Committed locally; next is dev, then prod (Paul runs both). 12 Demo Account ingredients still have no purchase size, left as is for now.

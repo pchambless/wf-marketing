@@ -84,7 +84,7 @@
       "featured": true,
       "order": 6,
       "path": "/features/recalls/",
-      "image": "/features/recalls/images/screenshot.png",
+      "image": "/features/recalls/images/recall-report.png",
       "title": "Recall-Ready",
       "icon": "🛡️",
       "description": "Start from the ingredient lot, see every batch it went into, and know exactly which customers to call.",
